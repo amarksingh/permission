@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+build/
+.coverage/
+*.log
+.DS_Store
+AGY.md
+AYG.md
+package-lock.json

@@ -1,0 +1,94 @@
+import type { PermissionConfig } from '@ostro/permission';
+
+const config: PermissionConfig = {
+
+    /*
+    |--------------------------------------------------------------------------
+    | Permission Table Names
+    |--------------------------------------------------------------------------
+    |
+    | When using the "HasRoles" trait from @ostro/permission, these database
+    | table names are used to store roles, permissions, and their pivot
+    | relationships with your models. You may customize them before running
+    | the published permission migration.
+    |
+    */
+    'table_names': {
+        'roles': 'roles',
+        'permissions': 'permissions',
+        'model_has_permissions': 'model_has_permissions',
+        'model_has_roles': 'model_has_roles',
+        'role_has_permissions': 'role_has_permissions',
+    },
+
+    /*
+    |--------------------------------------------------------------------------
+    | Permission Column Names
+    |--------------------------------------------------------------------------
+    |
+    | Change these column names if you want to customize the foreign keys and
+    | polymorphic model keys used in the permission pivot tables. For example,
+    | if your models use UUIDs or a custom tenant column, update them here.
+    |
+    */
+    'column_names': {
+        'role_pivot_key': 'role_id',
+        'permission_pivot_key': 'permission_id',
+        'model_morph_key': 'model_id',
+        'team_foreign_key': 'team_id',
+    },
+
+    /*
+    |--------------------------------------------------------------------------
+    | Teams / Multi-Tenancy Feature
+    |--------------------------------------------------------------------------
+    |
+    | When set to true, roles and permissions are scoped by team ID using the
+    | "team_foreign_key" column defined above. Set the active team per request
+    | with setPermissionsTeamId(teamId) in your middleware.
+    |
+    */
+    'teams': false,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Wildcard Permissions
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, users can be granted wildcard permissions such as
+    | "posts.*" or "posts.create,edit.1" to match multiple sub-permissions
+    | using dot-separated parts and comma-separated subparts.
+    |
+    */
+    'enable_wildcard_permission': false,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Role & Permission Events
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, attaching or detaching roles and permissions dispatches
+    | RoleAttached, RoleDetached, PermissionAttached, and PermissionDetached
+    | events on the PermissionRegistrar event bus.
+    |
+    */
+    'events_enabled': false,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Permission Cache Settings
+    |--------------------------------------------------------------------------
+    |
+    | By default, all permissions are cached for 24 hours (1440 minutes) to
+    | improve lookup performance. The cache is automatically flushed whenever
+    | roles or permissions are created, updated, or deleted.
+    |
+    */
+    'cache': {
+        'expiration_time': 60 * 24,
+        'key': 'ostro.permission.cache',
+    },
+
+};
+
+export default config;
