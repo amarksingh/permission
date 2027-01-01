@@ -115,6 +115,11 @@ Please see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_COND
 
 Please see [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
+## Documentation
+
+Full guides and API references live at **[https://ostrojs.com/docs/2.x/permissions](https://ostrojs.com/docs/2.x/permissions)**.
+To improve or report documentation issues, open a PR on **[ostrojs/docs](https://github.com/ostrojs/docs)**.
+
 ## License
 
 The MIT License (MIT). Please see [LICENSE.md](LICENSE.md) for more information.
